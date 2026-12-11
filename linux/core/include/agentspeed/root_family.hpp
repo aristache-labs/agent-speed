@@ -28,8 +28,13 @@ enum class RootFamily {
     QoderCli,
     CodeBuddyCode,
     OpenBitFun,
+    CommandCode,
 };
 
 RootFamily familyOf(SourceKind source);
+
+// How a root holds its files: as its family's roots do, or, for Orca's session folder, as Antigravity stores, one per
+// slot (METRICS 4.8).
+enum class RootLayout { Family, OrcaSlots };
 
 }  // namespace agentspeed

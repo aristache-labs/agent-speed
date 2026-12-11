@@ -164,6 +164,10 @@ public final class LiveMonitor {
         TranscriptLocations.defaultRoots(for: .codebuddyCode)[0]
     }
 
+    /// Command Code's `projects` folder: `<home>/.commandcode/projects`, `<home>` being `$HOME` (the automatic entry,
+    /// METRICS 4.22).
+    public nonisolated static var defaultCommandCodeRoot: URL { TranscriptLocations.defaultCommandCodeRoot }
+
     /// The sessions folder a configured Factory Droid folder names: its `sessions` folder when it has one (a `.factory`
     /// folder), else the folder itself (METRICS 4.16).
     public nonisolated static func droidSessionsFolder(_ url: URL) -> URL { DroidPaths.sessionsFolder(url) }
@@ -198,7 +202,8 @@ public final class LiveMonitor {
         TranscriptLocations.defaultOmpRoots[0]
     }
 
-    /// Antigravity's store folders, each containing `conversations` (the automatic entry of its location list).
+    /// Antigravity's store folders, each containing `conversations`, then Orca's session folder (the automatic entry of
+    /// its location list).
     public nonisolated static var defaultAntigravityStores: [URL] {
         TranscriptLocations.defaultAntigravityStores
     }
@@ -219,6 +224,11 @@ public final class LiveMonitor {
     }
 
     /// False for a `*-backup` store (or its `conversations` folder), which is never read.
+    /// Whether an automatic Antigravity folder is Orca's session folder rather than a store (METRICS 4.8).
+    public nonisolated static func isOrcaSessionFolder(_ folder: URL) -> Bool {
+        TranscriptLocations.isOrcaSessions(folder.path)
+    }
+
     public nonisolated static func isReadableAntigravityStore(_ folder: URL) -> Bool {
         TranscriptLocations.isReadableAntigravityRoot(TranscriptLocations.antigravityConversations(folder).path)
     }
